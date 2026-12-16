@@ -1,10 +1,6 @@
 create database kari_location;
  use kari_location;
 
-
-CREATE DATABASE IF NOT EXISTS kari_location;
-USE kari_location;
-
 -- 1. Table client
 CREATE TABLE client (
     id_client VARCHAR(5) NOT NULL PRIMARY KEY,

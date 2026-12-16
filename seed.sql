@@ -71,3 +71,21 @@ INSERT INTO paiment VALUES
 ('P016','R017','2026-12-12',100000,'especes'),
 ('P017','R019','2026-12-01',200000,'virement'),
 ('P018','R012','2026-11-30',40000,'especes');
+
+
+
+-- 5. Entretien
+INSERT INTO entretien
+(ref_entretien, matricule, type, date_prevue, date_realisee, cout_centimes, detail)
+VALUES
+('E01', '48213-A-6', 'vidange', '2026-09-20', '2026-09-20', 45000, '46000 km'),
+('E02', '37129-D-6', 'pneus', '2026-10-05', '2026-10-06', 180000, 'Remplacement des 4 pneus'),
+('E03', '62458-A-6', 'revision', '2026-10-15', '2026-10-15', 95000, 'Revision generale'),
+('E04', '51877-B-6', 'freins', '2026-11-02', '2026-11-03', 120000, 'Remplacement des plaquettes'),
+('E05', '55901-B-6', 'vidange', '2026-11-20', '2026-11-20', 50000, 'Huile et filtre'),
+('E06', '60342-A-6', 'controle technique', '2026-12-18', NULL, 70000, 'Controle technique annuel'),
+('E07', '48213-A-6', 'revision', '2026-12-22', NULL, 110000, 'Revision a 50000 km'),
+('E08', '37129-D-6', 'batterie', '2026-12-28', NULL, 85000, 'Controle batterie'),
+('E09', '62458-A-6', 'vidange', '2027-01-10', NULL, 45000, 'Prochaine vidange'),
+('E10', '51877-B-6', 'assurance', '2027-01-15', NULL, 0, 'Suivi administratif');
+
