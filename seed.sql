@@ -1,6 +1,4 @@
 
-USE kari_location;
-
 -- 1. CLIENT
 INSERT INTO client VALUES
 ('C01','El Amrani','Karim','karim.elamrani@exemple.ma','0612345601','Nador','2015-06-12','Facebook',NULL),
