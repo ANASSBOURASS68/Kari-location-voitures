@@ -1,3 +1,7 @@
+
+USE kari_location;
+
+-- 1. CLIENT
 INSERT INTO client VALUES
 ('C01','El Amrani','Karim','karim.elamrani@exemple.ma','0612345601','Nador','2015-06-12','Facebook',NULL),
 ('C02','Benali','Sara','sara.benali@exemple.ma','0623456702','Nador','2019-03-04','bouche-a-oreille',NULL),
@@ -10,16 +14,18 @@ INSERT INTO client VALUES
 ('C09','Garcia','Lucia','lucia.garcia@exemple.es','0690123409','Malaga','2014-10-03','Booking','visiteuse MRE amie'),
 ('C10','Bouzid','Anas','anas.bouzid@exemple.ma','0601234510','Nador','2022-12-01','Facebook','jamais loue');
 
-    insert into vehicules values
-    ('48213-A-6','Dacia','Logan','2021','diesel','blanc',25000,45200),
-    ('51877-B-6','Renault','Clio 5','2022','essance','gris',30000,31800),
-    ('60342-A-6','Peugeot','208','2023','essance','rouge',35000,18900),
-    ('37129-D-6','Hyundai','Accent','2020','diesel','noir',28000,78400),
-    ('55901-B-6','Dacia','Duster','2022','diesel','bleu',45000,40150),
-    ('62458-A-6','Toyota','Corolla Hybride','2024','hybride','blanc',60000,9600);
+
+-- 2. VEHICULES
+INSERT INTO vehicules VALUES
+('48213-A-6','Dacia','Logan','2021','diesel','blanc',25000,45200),
+('51877-B-6','Renault','Clio 5','2022','essence','gris',30000,31800),
+('60342-A-6','Peugeot','208','2023','essence','rouge',35000,18900),
+('37129-D-6','Hyundai','Accent','2020','diesel','noir',28000,78400),
+('55901-B-6','Dacia','Duster','2022','diesel','bleu',45000,40150),
+('62458-A-6','Toyota','Corolla Hybride','2024','hybride','blanc',60000,9600);
 
 
-
+-- 3. RESERVATION
 INSERT INTO reservation VALUES
 ('R001','0612345601','48213-A-6','2026-09-05','2026-09-08',25000,200000,'terminee',NULL),
 ('R002','0656789005','62458-A-6','2026-09-10','2026-09-20',60000,500000,'terminee','vacances'),
@@ -42,13 +48,10 @@ INSERT INTO reservation VALUES
 ('R019','0690123409','62458-A-6','2026-12-23','2027-01-03',60000,500000,'confirmee','fetes'),
 ('R020','0689012308','37129-D-6','2026-12-26','2026-12-28',28000,150000,'en_attente','attend virement'),
 ('R021','0678901207','55901-B-6','2027-01-05','2027-01-09',45000,300000,'en_attente',NULL),
-('R022','0623456702','48213-A-6','2027-01-15','2027-01-17',25000,200000,'confirmee',NULL),
-('R023','0612345601','62458-A-6','2026-11-20','2026-11-24',60000,400000,'terminee','recopie deux fois ?'),
-('R024','0667890106','60342-A-6','2026-12-15','2026-12-17',35000,200000,'confirmee','208 deja sortie ?!'),
-('R025','0689012308','51877-B-6','2026-11-12','2026-11-09',30000,150000,'annulee','dates a verifier');
+('R022','0623456702','48213-A-6','2027-01-15','2027-01-17',25000,200000,'confirmee',NULL);
 
 
-
+-- 4. PAIMENT
 INSERT INTO paiment VALUES
 ('P001','R001','2026-09-08',75000,'especes'),
 ('P002','R002','2026-09-10',300000,'carte'),
@@ -68,3 +71,21 @@ INSERT INTO paiment VALUES
 ('P016','R017','2026-12-12',100000,'especes'),
 ('P017','R019','2026-12-01',200000,'virement'),
 ('P018','R012','2026-11-30',40000,'especes');
+
+
+
+-- 5. Entretien
+INSERT INTO entretien
+(ref_entretien, matricule, type, date_prevue, date_realisee, cout_centimes, detail)
+VALUES
+('E01', '48213-A-6', 'vidange', '2026-09-20', '2026-09-20', 45000, '46000 km'),
+('E02', '37129-D-6', 'pneus', '2026-10-05', '2026-10-06', 180000, 'Remplacement des 4 pneus'),
+('E03', '62458-A-6', 'revision', '2026-10-15', '2026-10-15', 95000, 'Revision generale'),
+('E04', '51877-B-6', 'freins', '2026-11-02', '2026-11-03', 120000, 'Remplacement des plaquettes'),
+('E05', '55901-B-6', 'vidange', '2026-11-20', '2026-11-20', 50000, 'Huile et filtre'),
+('E06', '60342-A-6', 'controle technique', '2026-12-18', NULL, 70000, 'Controle technique annuel'),
+('E07', '48213-A-6', 'revision', '2026-12-22', NULL, 110000, 'Revision a 50000 km'),
+('E08', '37129-D-6', 'batterie', '2026-12-28', NULL, 85000, 'Controle batterie'),
+('E09', '62458-A-6', 'vidange', '2027-01-10', NULL, 45000, 'Prochaine vidange'),
+('E10', '51877-B-6', 'assurance', '2027-01-15', NULL, 0, 'Suivi administratif');
+

@@ -1,17 +1,93 @@
 create database kari_location;
  use kari_location;
 
-  create table client(id_client int not null primary key,nom varchar(30) not null , pernom varchar(30) , email varchar(60) , tele varchar(10) unique, ville varchar(20) , date_permis date , source varchar(20) not null , remarque varchar(40)  );
+-- 1. Table client
+CREATE TABLE client (
+    id_client VARCHAR(5) NOT NULL PRIMARY KEY,
+    nom VARCHAR(30) NOT NULL,
+    pernom VARCHAR(30),
+    email VARCHAR(60),
+    tele VARCHAR(10) UNIQUE,
+    ville VARCHAR(20),
+    date_permis DATE,
+    source VARCHAR(20) NOT NULL,
+    remarque VARCHAR(40)
+);
 
- create table vehicules(matricule varchar(30) not null primary key, marque varchar(30), modele varchar(20) ,annee year , carburant varchar(20) ,couleur varchar(20) ,prix_jour_centimes int  not null  , kilometrage int );
+-- 2. Table vehicules
+CREATE TABLE vehicules (
+    matricule VARCHAR(30) NOT NULL PRIMARY KEY,
+    marque VARCHAR(30),
+    modele VARCHAR(20),
+    annee YEAR,
+    carburant VARCHAR(20),
+    couleur VARCHAR(20),
+    prix_jour_centimes INT NOT NULL,
+    kilometrage INT,
 
- create table reservation(ref_reservation varchar(10) not null primary key,tele varchar(10) , matricule varchar(30) , date_debut date not null , date_fin date not null , prix_jour_centimes int not null , caution_centimes int not null , statut varchar(20) , note varchar(100) , constraint fk_client_tel foreign key (tele) references client(tele) , constraint fk_matricule_vehicules foreign key (matricule) references vehicules(matricule);
+    CONSTRAINT chk_prix_vehicule
+    CHECK (prix_jour_centimes > 0)
+);
 
- create table entretien(ref_entretien int not null primary key, matricule varchar(30), type varchar(20) not null , date_prevue date not null , date_realisee date , cout_centimes int not null, detail varchar(100),constraint fk_entretien_matricule foreign key (matricule) references vehicules(matricule) );
+-- 3. Table reservation
+CREATE TABLE reservation (
+    ref_reservation VARCHAR(10) NOT NULL PRIMARY KEY,
+    tele VARCHAR(10),
+    matricule VARCHAR(30),
+    date_debut DATE NOT NULL,
+    date_fin DATE NOT NULL,
+    prix_jour_centimes INT NOT NULL,
+    caution_centimes INT NOT NULL,
+    statut VARCHAR(20) DEFAULT 'en_attente',
+    note VARCHAR(100),
+
+    CONSTRAINT fk_client_tel
+    FOREIGN KEY (tele) REFERENCES client(tele),
+
+    CONSTRAINT fk_matricule_vehicules
+    FOREIGN KEY (matricule) REFERENCES vehicules(matricule),
+
+    CONSTRAINT chk_dates
+    CHECK (date_fin > date_debut),
+
+    CONSTRAINT chk_prix_reservation
+    CHECK (prix_jour_centimes > 0),
+
+    CONSTRAINT chk_caution
+    CHECK (caution_centimes >= 0)
+);
+
+-- 4. Table entretien
+CREATE TABLE entretien (
+    ref_entretien VARCHAR(5) NOT NULL PRIMARY KEY,
+    matricule VARCHAR(30),
+    type VARCHAR(50) NOT NULL,
+    date_prevue DATE NOT NULL,
+    date_realisee DATE,
+    cout_centimes INT NOT NULL,
+    detail VARCHAR(100),
+
+    CONSTRAINT fk_entretien_matricule
+    FOREIGN KEY (matricule) REFERENCES vehicules(matricule),
+
+    CONSTRAINT chk_cout_entretien
+    CHECK (cout_centimes >= 0)
+);
+
+-- 5. Table paiment
+CREATE TABLE paiment (
+    ref_paiment VARCHAR(10) NOT NULL PRIMARY KEY,
+    ref_reservation VARCHAR(10),
+    date_paiment DATE,
+    montant INT NOT NULL,
+    mode VARCHAR(100),
+
+    CONSTRAINT fk_ref_reservation
+    FOREIGN KEY (ref_reservation)
+    REFERENCES reservation(ref_reservation),
+
+    CONSTRAINT chk_montant
+    CHECK (montant >= 0)
+);
 
 
-  create table paiment(ref_paiment int not null primary key, ref_reservation varchar(10) , date_paiment date , montant int not null, mode varchar(100),constraint fk_ref_reservation foreig  key(ref_reservation) references reservation(ref_reservation));
-
-
-
-  
